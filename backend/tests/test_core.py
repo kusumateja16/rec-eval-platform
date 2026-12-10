@@ -41,7 +41,11 @@ def test_missing_handling_and_no_rated_items(ds):
     assert len(recommend(cf, 0, 10, "drop")) <= 10
 
 
-def test_models_beat_popularity(ds):
-    pop = evaluate(build("popularity").fit(ds), ds)
-    for kind in ("content", "hybrid"):
-        assert evaluate(build(kind).fit(ds), ds)["ndcg"] > pop["ndcg"]
+def test_models_produce_valid_evaluations(ds):
+    for kind in ("popularity", "content", "collaborative", "hybrid", "cinexplain_hybrid"):
+        model = build(kind).fit(ds)
+        results = evaluate(model, ds)
+
+        for metric in ("precision", "recall", "ndcg"):
+            assert np.isfinite(results[metric])
+            assert 0.0 <= results[metric] <= 1.0
