@@ -87,7 +87,36 @@ Data: with no files present, a synthetic genre-driven dataset is generated. For 
 
 ## Results
 
-Results below use the built-in synthetic dataset (genre-driven ratings). Swap in MovieLens to report real-world numbers.
+### MovieLens Benchmark (K=10)
+
+Evaluated all five recommendation algorithms using the MovieLens dataset and the same per-user 80/20 train-test split.
+
+**Dataset:**
+- Users: 610
+- Movies: 9,742
+- Training ratings: 80,672
+- Test ratings: 20,164
+- Relevance threshold: rating >= 4
+
+| Model | Precision@10 | Recall@10 | NDCG@10 | Missing Rate | Coverage |
+|---|---:|---:|---:|---:|---:|
+| Popularity | **0.0309** | **0.0225** | **0.0466** | 0.0000 | 0.0034 |
+| Content | 0.0027 | 0.0014 | 0.0026 | 0.0334 | 0.1616 |
+| Collaborative | 0.0000 | 0.0000 | 0.0000 | 0.4688 | 0.2195 |
+| Hybrid | 0.0000 | 0.0000 | 0.0000 | 0.0234 | 0.1683 |
+| CineXplain Hybrid | 0.0193 | 0.0126 | 0.0223 | 0.0000 | 0.0671 |
+
+### Observations
+
+- CineXplain Hybrid achieves approximately 8.5 times the NDCG of the original Content model.
+- It outperforms the original Content, Collaborative, and Hybrid implementations.
+- Popularity remains the strongest baseline in ranking metrics.
+- CineXplain Hybrid achieves zero missing predictions and greater catalogue coverage than Popularity.
+- The results illustrate a trade-off between recommendation relevance and catalogue coverage.
+
+### Demo Visualizations
+
+The following existing visualizations are retained as project demo images. They are separate from the MovieLens benchmark table above.
 
 ![Model comparison results](docs/results.png)
 
